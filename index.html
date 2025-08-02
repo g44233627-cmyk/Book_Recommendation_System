@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Watson Assistant Chatbot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+    }
+    p {
+      font-size: 18px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Welcome to My Chatbot</h1>
+  <p>Click the chat icon in the bottom right corner to start a conversation.</p>
+
+  <script>
+    window.watsonAssistantChatOptions = {
+      integrationID: "71ac2464-d986-447e-b5d6-e634dccef967", // Your Integration ID
+      region: "au-syd", // Region: us-south, eu-gb, au-syd, etc.
+      serviceInstanceID: "62bacc25-3d4d-4317-8d83-d2cf361511f0", // Your Service Instance ID
+      onLoad: function(instance) {
+        instance.render().then(() => {
+          console.log("Watson chat widget loaded.");
+        });
+      }
+    };
+
+    setTimeout(function() {
+      const t = document.createElement('script');
+      t.src = "https://web-chat.global.assistant.watson.appdomain.cloud/versions/" +
+              (window.watsonAssistantChatOptions.clientVersion || 'latest') +
+              "/WatsonAssistantChatEntry.js";
+      document.head.appendChild(t);
+    }, 1000); // Slight delay to ensure DOM is ready
+  </script>
+
+</body>
+</html>
